@@ -1,0 +1,375 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>অ্যাডমিন | বোর্ড ভিডিও ক্লাস</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0;font-family:'Segoe UI',Tahoma,Geneva,Verdana,sans-serif}
+body{min-height:100vh;color:#fff;padding:16px;background:linear-gradient(160deg,#1a1040,#3b1d7a 45%,#0f4c81);background-attachment:fixed}
+button{cursor:pointer;border:0;color:inherit;font-size:inherit;font-family:inherit}
+.wrap{max-width:900px;margin:0 auto}
+.card{padding:16px;border-radius:20px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.28);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);margin-bottom:14px}
+h1{font-size:22px}h2{font-size:17px;margin-bottom:10px}
+.top{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:14px}
+.mini{font-size:12px;opacity:.8}
+.btn{padding:10px 14px;border-radius:12px;font-weight:700;background:#fff;color:#3b1d7a}
+.btn.gold{background:linear-gradient(135deg,#fceabb,#f8b500);color:#4a2c00}
+.btn.red{background:#ef4444;color:#fff}.btn.green{background:#16a34a;color:#fff}.btn.ghost{background:rgba(255,255,255,.15);color:#fff}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:14px}
+.st{padding:12px 6px;border-radius:16px;text-align:center;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.25)}
+.st b{display:block;font-size:24px}.st span{font-size:11px;opacity:.85}
+.tabs{display:flex;gap:8px;margin-bottom:12px}
+.tabs button{flex:1;padding:11px;border-radius:14px;font-weight:700;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.3)}
+.tabs button.on{background:#fff;color:#3b1d7a}
+input,select{width:100%;padding:12px;border-radius:12px;border:1px solid rgba(255,255,255,.35);background:rgba(255,255,255,.12);color:#fff;font-size:15px;outline:0}
+input::placeholder{color:rgba(255,255,255,.6)}
+select option{color:#000}
+.row{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+.u{padding:14px;border-radius:16px;margin-bottom:10px;background:rgba(0,0,0,.22);border:1px solid rgba(255,255,255,.18)}
+.u.blk{border-color:#ef4444}
+.u h3{font-size:16px;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.tag{font-size:11px;font-weight:700;padding:3px 9px;border-radius:20px;background:rgba(255,255,255,.2)}
+.tag.on{background:#16a34a}.tag.pro{background:linear-gradient(135deg,#fceabb,#f8b500);color:#4a2c00}.tag.bad{background:#ef4444}
+.u p{font-size:13px;margin-top:4px;opacity:.92;word-break:break-all}
+.u a{color:#fde68a}
+.u .row .btn{padding:8px 11px;font-size:13px}
+.code{font-size:26px;font-weight:800;letter-spacing:3px;color:#fde68a;margin:8px 0;word-break:break-all}
+.msg{margin-top:8px;font-size:14px;color:#fca5a5}
+#gate{max-width:380px;margin:12vh auto 0;text-align:center}
+.empty{text-align:center;padding:30px;opacity:.8}
+#dlg{display:none;position:fixed;inset:0;z-index:60;background:rgba(5,3,20,.75);align-items:center;justify-content:center;padding:16px}
+#dlg.on{display:flex}
+#dlg .box{width:100%;max-width:380px;padding:20px;border-radius:22px;background:#1d1447;border:1px solid rgba(248,181,0,.6);box-shadow:0 20px 60px rgba(0,0,0,.6)}
+#dlg h3{margin-bottom:4px;color:#fde68a}
+#dlg p{font-size:13px;opacity:.85;margin-bottom:10px}
+#dlg label{display:block;margin:10px 2px 4px;font-size:13px;opacity:.85}
+#dlg select,#dlg input{width:100%;padding:12px;border-radius:12px;border:1px solid rgba(255,255,255,.3);background:rgba(255,255,255,.1);color:#fff;font-size:15px;outline:0}
+#dlg select option{color:#222}
+#dlg .acts{display:flex;gap:10px;margin-top:16px}
+#dlg .acts .btn{flex:1}
+#dlgNote{margin-top:10px;font-size:13px;color:#a7f3d0;min-height:18px}
+#toast{position:fixed;left:50%;bottom:28px;transform:translateX(-50%);z-index:70;display:none;max-width:90%;padding:12px 18px;border-radius:14px;background:#16a34a;color:#fff;font-weight:700;text-align:center}
+#toast.on{display:block}
+</style>
+</head>
+<body>
+
+<div class="wrap">
+  <!-- লগইন -->
+  <div id="gate" class="card">
+    <h1>🔐 অ্যাডমিন</h1>
+    <p class="mini" style="margin:8px 0 14px">শুধু অনুমোদিত অ্যাডমিন অ্যাকাউন্ট দিয়ে প্রবেশ করুন।</p>
+    <button id="gIn" class="btn" style="width:100%">Google দিয়ে ঢুকুন</button>
+    <div style="margin:12px 0;border-top:1px solid #ffffff44"></div>
+    <input id="eEmail" type="email" placeholder="অ্যাডমিন ইমেইল" autocomplete="username">
+    <input id="ePass" type="password" placeholder="পাসওয়ার্ড" autocomplete="current-password" style="margin-top:8px">
+    <button id="eIn" class="btn gold" style="width:100%;margin-top:8px">ইমেইল দিয়ে ঢুকুন</button>
+    <p id="gmsg" class="msg"></p>
+  </div>
+
+  <!-- অ্যাডমিন প্যানেল -->
+  <div id="app" style="display:none">
+    <div class="top">
+      <div><h1>👑 অ্যাডমিন প্যানেল</h1><p class="mini" id="who"></p></div>
+      <button id="out" class="btn ghost">লগআউট</button>
+    </div>
+
+    <div class="stats">
+      <div class="st"><b id="sTot">0</b><span>মোট ছাত্র</span></div>
+      <div class="st"><b id="sOn">0</b><span>এখন অনলাইনে</span></div>
+      <div class="st"><b id="sPro">0</b><span>প্রিমিয়াম</span></div>
+      <div class="st"><b id="sBlk">0</b><span>ব্লক</span></div>
+    </div>
+
+    <div class="tabs"><button id="tU" class="on">👥 ছাত্র</button><button id="tC">🔑 কোড</button><button id="tV">🎬 ভিডিও</button></div>
+
+    <!-- ছাত্রদের তালিকা -->
+    <div id="pU">
+      <input id="q" placeholder="🔍 নাম, ফোন বা ইমেইল দিয়ে খুঁজুন">
+      <div id="ulist" style="margin-top:12px"></div>
+    </div>
+
+    <!-- কোড -->
+    <div id="pC" style="display:none">
+      <div class="card">
+        <h2>নতুন প্রিমিয়াম কোড বানান</h2>
+        <input id="cLabel" placeholder="কার জন্য? (যেমন: রাহিম)">
+        <div class="row"><select id="cDays" style="flex:1">
+          <option value="365">১ বছর (৩৬৫ দিন)</option><option value="180">৬ মাস (১৮০ দিন)</option>
+          <option value="90">৩ মাস (৯০ দিন)</option><option value="30">১ মাস (৩০ দিন)</option><option value="730">২ বছর</option>
+        </select><button id="cMake" class="btn gold">🔑 কোড বানান</button></div>
+        <div id="cNew"></div>
+        <p id="cmsg" class="msg"></p>
+      </div>
+      <h2>সাম্প্রতিক কোড</h2>
+      <div id="clist"></div>
+    </div>
+
+    <!-- ভিডিও ম্যানেজার -->
+    <div id="pV" style="display:none">
+      <div class="card">
+        <h2 id="vHeading">নতুন ভিডিও যোগ করুন</h2>
+        <input id="vTitle" placeholder="ভিডিওর শিরোনাম (ঐচ্ছিক)">
+        <div class="row"><select id="vYear" style="flex:1"></select><select id="vType" style="flex:1"></select></div>
+        <div class="row"><select id="vBoard" style="flex:1"></select><select id="vSubject" style="flex:1"></select></div>
+        <label style="display:block;margin:10px 2px 4px;font-size:13px">অধ্যায় নম্বর</label>
+        <input id="vChapter" type="number" min="1" step="1" placeholder="যেমন: ৩">
+        <label style="display:block;margin:10px 2px 4px;font-size:13px">YouTube ভিডিও লিংক</label>
+        <input id="vLink" type="url" placeholder="https://www.youtube.com/watch?v=...">
+        <div class="row"><button id="vSave" class="btn gold">ভিডিও সংরক্ষণ</button><button id="vCancel" class="btn ghost" style="display:none">এডিট বাতিল</button></div>
+        <p id="vMsg" class="msg"></p>
+      </div>
+      <div class="top" style="margin-top:12px"><h2>সংরক্ষিত ভিডিও <span id="vCount"></span></h2><button id="vDeleteAll" class="btn red">সব পুরোনো ভিডিও মুছুন</button></div>
+      <input id="vSearch" placeholder="বোর্ড, বিষয়, বছর বা লিংক দিয়ে খুঁজুন">
+      <div id="vList" style="margin-top:12px"></div>
+    </div>
+  </div>
+</div>
+
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+<div id="dlg"><div class="box">
+  <h3>👑 প্রিমিয়াম দিন</h3>
+  <p id="dlgWho"></p>
+  <label>কতদিনের জন্য?</label>
+  <select id="dlgDays">
+    <option value="30">১ মাস (৩০ দিন)</option><option value="90">৩ মাস (৯০ দিন)</option><option value="180">৬ মাস (১৮০ দিন)</option>
+    <option value="365" selected>১ বছর (৩৬৫ দিন)</option><option value="730">২ বছর (৭৩০ দিন)</option>
+  </select>
+  <label>টাকার পরিমাণ (ঐচ্ছিক, হিসাব রাখার জন্য)</label>
+  <input id="dlgAmt" inputmode="numeric" placeholder="যেমন: 500">
+  <label>বিকাশ/নগদ ট্রানজেকশন আইডি (ঐচ্ছিক)</label>
+  <input id="dlgTrx" placeholder="যেমন: 9A3B7XK2LM" autocomplete="off">
+  <p id="dlgNote"></p>
+  <div class="acts"><button class="btn ghost" id="dlgNo">বাতিল</button><button class="btn gold" id="dlgOk">✅ প্রিমিয়াম চালু করুন</button></div>
+</div></div>
+<div id="toast"></div>
+<script>
+const $ = s => document.querySelector(s);
+const esc = s => String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+const bn = n => String(n).replace(/\d/g, d => '০১২৩৪৫৬৭৮৯'[d]);
+let DB = {}, auth, db, users = [], codes = [], videos = [], unsubs = [], editingVideo = null;
+const ms = t => (t && t.toMillis) ? t.toMillis() : 0;
+const dateBn = t => { const d = new Date(ms(t)); return ms(t) ? bn(d.getDate()) + '/' + bn(d.getMonth() + 1) + '/' + bn(d.getFullYear()) : '—'; };
+const ago = t => {
+  const m = ms(t); if (!m) return 'কখনো না';
+  const s = Math.floor((Date.now() - m) / 1000);
+  if (s < 90) return 'এইমাত্র';
+  if (s < 3600) return bn(Math.floor(s / 60)) + ' মিনিট আগে';
+  if (s < 86400) return bn(Math.floor(s / 3600)) + ' ঘণ্টা আগে';
+  return bn(Math.floor(s / 86400)) + ' দিন আগে';
+};
+const isOnline = u => Date.now() - ms(u.lastSeen) < 7 * 60 * 1000;
+const proUntil = u => (u.premiumUntil && u.premiumUntil.toMillis) ? u.premiumUntil.toMillis() : 0;
+const isPro = u => proUntil(u) > Date.now();
+
+fetch('data.json', { cache: 'no-store' }).then(r => r.json()).then(cfg => {
+  DB = cfg;
+  if (!cfg.firebase || !cfg.firebase.apiKey || /^YOUR/i.test(cfg.firebase.apiKey)) { $('#gmsg').innerText = 'data.json-এ আগে Firebase-এর তথ্য বসান।'; return; }
+  firebase.initializeApp(cfg.firebase);
+  auth = firebase.auth(); db = firebase.firestore();
+  auth.onAuthStateChanged(onAuth);
+}).catch(() => { $('#gmsg').innerText = 'data.json পড়া যায়নি।'; });
+
+$('#eIn').onclick = async () => {
+  if (!auth) return;
+  const email = $('#eEmail').value.trim(), pass = $('#ePass').value;
+  if (!email || !pass) { $('#gmsg').innerText = 'ইমেইল ও পাসওয়ার্ড লিখুন।'; return; }
+  try { await auth.signInWithEmailAndPassword(email, pass); }
+  catch (e) { $('#gmsg').innerText = 'লগইন হয়নি: ' + (e.code || e.message); }
+};
+$('#gIn').onclick = async () => {
+  if (!auth) return;
+  try { await auth.signInWithPopup(new firebase.auth.GoogleAuthProvider()); }
+  catch (e) { $('#gmsg').innerText = 'লগইন হয়নি: ' + (e.code || e.message); }
+};
+$('#out').onclick = () => auth && auth.signOut();
+
+function onAuth(u) {
+  unsubs.forEach(f => f()); unsubs = [];
+  if (!u) { $('#gate').style.display = ''; $('#app').style.display = 'none'; return; }
+  $('#gate').style.display = 'none'; $('#app').style.display = '';
+  $('#who').innerText = u.email;
+  const fail = e => {
+    $('#app').style.display = 'none'; $('#gate').style.display = '';
+    $('#gmsg').innerText = (e.code === 'permission-denied')
+      ? '⛔ এই একাউন্ট (' + u.email + ') অ্যাডমিন নয়। অ্যাডমিনের Google একাউন্টে ঢুকুন।'
+      : 'ডাটা পড়া যায়নি: ' + (e.code || e.message);
+    auth.signOut();
+  };
+  unsubs.push(db.collection('users').orderBy('createdAt', 'desc').limit(1000).onSnapshot(s => { users = s.docs.map(d => Object.assign({ id: d.id }, d.data())); drawUsers(); }, fail));
+  unsubs.push(db.collection('codes').orderBy('createdAt', 'desc').limit(200).onSnapshot(s => { codes = s.docs.map(d => Object.assign({ id: d.id }, d.data())); drawCodes(); }, fail));
+  unsubs.push(db.collection('videos').onSnapshot(s => { videos = s.docs.map(d => Object.assign({ id: d.id }, d.data())); drawVideos(); }, fail));
+  fillVideoOptions();
+}
+
+// ---------- বার্তা, পেমেন্টের হিসাব ও "প্রিমিয়াম দিন" ডায়ালগ ----------
+const fmtMs = m => { const d = new Date(m); return bn(d.getDate()) + '/' + bn(d.getMonth() + 1) + '/' + bn(d.getFullYear()); };
+function toast(msg, bad) {
+  const el = $('#toast'); el.innerText = msg; el.style.background = bad ? '#dc2626' : '#16a34a'; el.classList.add('on');
+  clearTimeout(toast.t); toast.t = setTimeout(() => el.classList.remove('on'), 3500);
+}
+const lastPay = u => {
+  const log = Array.isArray(u.payLog) ? u.payLog : [];
+  if (!log.length) return '';
+  const p = log[log.length - 1];
+  return '<p>💰 শেষ পেমেন্ট: ' + (p.amount ? bn(p.amount) + ' টাকা • ' : '') + (p.trx ? esc(p.trx) + ' • ' : '') +
+    bn(p.days) + ' দিন • ' + fmtMs(p.at) + ' (মোট ' + bn(log.length) + 'বার)</p>';
+};
+let dlgUser = null;
+function dlgPreview() {
+  if (!dlgUser) return;
+  const days = +$('#dlgDays').value, cur = proUntil(dlgUser), base = Math.max(Date.now(), cur);
+  $('#dlgNote').innerText = '📅 নতুন মেয়াদ: ' + fmtMs(base + days * 864e5) + ' পর্যন্ত' + (cur > Date.now() ? ' (চলতি মেয়াদের শেষ থেকে যোগ হবে)' : '');
+}
+function openDlg(u) {
+  dlgUser = u;
+  $('#dlgWho').innerText = (u.name || 'নাম নেই') + ' • ' + (u.ident || '') + (isPro(u) ? ' • এখন চালু: ' + dateBn(u.premiumUntil) + ' পর্যন্ত' : ' • এখন ফ্রি');
+  $('#dlgAmt').value = ''; $('#dlgTrx').value = '';
+  $('#dlg').classList.add('on'); dlgPreview();
+}
+const closeDlg = () => { $('#dlg').classList.remove('on'); dlgUser = null; };
+$('#dlgDays').onchange = dlgPreview;
+$('#dlgNo').onclick = closeDlg;
+$('#dlg').onclick = e => { if (e.target.id === 'dlg') closeDlg(); };
+$('#dlgOk').onclick = async () => {
+  const u = dlgUser; if (!u) return;
+  const days = +$('#dlgDays').value, amount = +($('#dlgAmt').value.replace(/[^\d]/g, '') || 0), trx = $('#dlgTrx').value.trim().slice(0, 30);
+  const until = Math.max(Date.now(), proUntil(u)) + days * 864e5, F = firebase.firestore;
+  $('#dlgOk').disabled = true;
+  try {
+    await db.collection('users').doc(u.id).update({
+      premiumUntil: F.Timestamp.fromMillis(until),
+      payLog: F.FieldValue.arrayUnion({ at: Date.now(), days, amount, trx })
+    });
+    closeDlg();
+    toast('✅ ' + (u.name || u.ident) + '-এর প্রিমিয়াম ' + fmtMs(until) + ' পর্যন্ত চালু হয়েছে');
+  } catch (err) { $('#dlgNote').innerText = '❌ হয়নি: ' + (err.code || err.message); }
+  $('#dlgOk').disabled = false;
+};
+
+// ---------- ছাত্রদের তালিকা ----------
+function drawUsers() {
+  $('#sTot').innerText = bn(users.length);
+  $('#sOn').innerText = bn(users.filter(isOnline).length);
+  $('#sPro').innerText = bn(users.filter(isPro).length);
+  $('#sBlk').innerText = bn(users.filter(u => u.blocked).length);
+  const q = $('#q').value.trim().toLowerCase();
+  const list = users.filter(u => !q || (String(u.name || '') + ' ' + String(u.ident || '') + ' ' + String(u.phone || '')).toLowerCase().includes(q));
+  $('#ulist').innerHTML = list.length ? list.map(u => {
+    const ph = u.type === 'phone';
+    const wa = ph ? 'https://wa.me/88' + esc(u.ident) : '';
+    return `<div class="u ${u.blocked ? 'blk' : ''}">
+      <h3>${esc(u.name || 'নাম নেই')}
+        ${isOnline(u) ? '<span class="tag on">● অনলাইন</span>' : ''}
+        ${isPro(u) ? '<span class="tag pro">👑 PRO</span>' : ''}
+        ${u.blocked ? '<span class="tag bad">⛔ ব্লক</span>' : ''}</h3>
+      <p>✉️ <a href="mailto:${esc(u.ident)}">${esc(u.ident)}</a></p>
+      <p>${u.phone ? '📞 <a href="tel:' + esc(u.phone) + '">' + esc(u.phone) + '</a> • <a href="https://wa.me/88' + esc(u.phone) + '" target="_blank">WhatsApp</a>' : '📞 ফোন নম্বর দেয়নি'}</p>
+      <p>যোগ দিয়েছে: ${dateBn(u.createdAt)} • শেষ দেখা: ${ago(u.lastSeen)}</p>
+      ${lastPay(u)}
+      <p>প্রিমিয়াম: ${isPro(u) ? 'চালু — ' + dateBn(u.premiumUntil) + ' পর্যন্ত' : (proUntil(u) ? 'মেয়াদ শেষ (' + dateBn(u.premiumUntil) + ')' : 'ফ্রি')}</p>
+      <div class="row">
+        <button class="btn ${u.blocked ? 'green' : 'red'}" data-a="${u.blocked ? 'unblock' : 'block'}" data-id="${esc(u.id)}">${u.blocked ? '✅ আনব্লক' : '⛔ ব্লক'}</button>
+        <button class="btn ghost" data-a="logout" data-id="${esc(u.id)}">⏏️ লগআউট করাও</button>
+        <button class="btn gold" data-a="pro" data-id="${esc(u.id)}">👑 প্রিমিয়াম দিন</button>
+        ${proUntil(u) ? `<button class="btn ghost" data-a="nopro" data-id="${esc(u.id)}">প্রিমিয়াম বন্ধ</button>` : ''}
+      </div></div>`;
+  }).join('') : '<div class="empty">কোনো ছাত্র পাওয়া যায়নি।</div>';
+}
+$('#q').oninput = drawUsers;
+$('#ulist').onclick = async e => {
+  const b = e.target.closest('button[data-a]'); if (!b) return;
+  const ref = db.collection('users').doc(b.dataset.id), u = users.find(x => x.id === b.dataset.id) || {}, F = firebase.firestore.FieldValue;
+  const name = u.name || u.ident || 'এই ছাত্র';
+  try {
+    if (b.dataset.a === 'block') { if (confirm(name + ' কে ব্লক করবেন? সে সাথে সাথে লগআউট হয়ে যাবে।')) await ref.update({ blocked: true }); }
+    else if (b.dataset.a === 'unblock') await ref.update({ blocked: false });
+    else if (b.dataset.a === 'logout') { if (confirm(name + ' কে লগআউট করাবেন? সে আবার লগইন করতে পারবে।')) await ref.update({ logoutAfter: F.serverTimestamp() }); }
+    else if (b.dataset.a === 'pro') openDlg(u);
+    else if (b.dataset.a === 'nopro') { if (confirm(name + '-এর প্রিমিয়াম বন্ধ করবেন?')) await ref.update({ premiumUntil: F.delete() }); }
+  } catch (err) { alert('হয়নি: ' + (err.code || err.message)); }
+};
+
+// ---------- প্রিমিয়াম কোড ----------
+const ALPHA = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+const newCode = () => { const a = new Uint32Array(8); crypto.getRandomValues(a); return Array.from(a, x => ALPHA[x % ALPHA.length]).join(''); };
+$('#cMake').onclick = async () => {
+  const label = $('#cLabel').value.trim(), days = +$('#cDays').value, code = newCode();
+  $('#cmsg').innerText = '';
+  try {
+    await db.collection('codes').doc(code).set({ label, days, used: false, createdAt: firebase.firestore.FieldValue.serverTimestamp() });
+    const text = 'আপনার প্রিমিয়াম কোড: ' + code + '\nবোর্ড ভিডিও ক্লাসে "👑 প্রিমিয়াম" শিটে এই কোডটি দিন।';
+    $('#cNew').innerHTML = `<div class="code">${code}</div>
+      <div class="row"><button class="btn" id="cCopy">কপি করুন</button>
+      <a class="btn green" style="text-decoration:none" target="_blank" href="https://wa.me/?text=${encodeURIComponent(text)}">💬 WhatsApp-এ পাঠান</a></div>`;
+    $('#cCopy').onclick = () => { navigator.clipboard && navigator.clipboard.writeText(code); $('#cCopy').innerText = 'কপি হয়েছে ✔'; };
+    $('#cLabel').value = '';
+  } catch (e) { $('#cmsg').innerText = 'কোড বানানো যায়নি: ' + (e.code || e.message); }
+};
+function drawCodes() {
+  const nm = id => { const u = users.find(x => x.id === id); return u ? (u.name || u.ident) : ''; };
+  $('#clist').innerHTML = codes.length ? codes.map(c => `<div class="u">
+    <h3>${esc(c.id)} ${c.used ? '<span class="tag bad">ব্যবহৃত</span>' : '<span class="tag on">অব্যবহৃত</span>'}</h3>
+    <p>${esc(c.label || 'নাম নেই')} • ${bn(c.days || 0)} দিন • বানানো: ${dateBn(c.createdAt)}</p>
+    ${c.used ? '<p>ব্যবহার করেছে: ' + esc(nm(c.usedBy) || c.usedBy) + ' • ' + dateBn(c.usedAt) + '</p>' : `<div class="row"><button class="btn ghost" data-del="${esc(c.id)}">🗑 মুছুন</button></div>`}
+  </div>`).join('') : '<div class="empty">এখনো কোনো কোড নেই।</div>';
+}
+$('#clist').onclick = async e => {
+  const b = e.target.closest('button[data-del]'); if (!b) return;
+  if (confirm('কোড ' + b.dataset.del + ' মুছবেন?')) try { await db.collection('codes').doc(b.dataset.del).delete(); } catch (err) { alert('হয়নি: ' + (err.code || err.message)); }
+};
+
+// ---------- ভিডিও যোগ, সম্পাদনা ও মুছে ফেলা ----------
+function fillVideoOptions() {
+  const fill = (id, items, label) => { const el = $(id); el.innerHTML = items.map(x => `<option value="${esc(x.id)}">${esc(label(x))}</option>`).join(''); };
+  fill('#vYear', (DB.years || []).map(y => ({id:y})), x => x.id);
+  fill('#vType', DB.types || [], x => x.name);
+  fill('#vBoard', Object.keys(DB.boards || {}).map(id => ({id,name:DB.boards[id]})), x => x.name);
+  fill('#vSubject', DB.subjects || [], x => x.name);
+}
+const videoId = u => { const m = String(u||'').trim().match(/(?:youtu\.be\/|v=|embed\/|shorts\/|live\/)([\w-]{11})/); return m ? m[1] : (/^[\w-]{11}$/.test(String(u||'').trim()) ? String(u).trim() : ''); };
+function resetVideoForm() { editingVideo=null; $('#vHeading').innerText='নতুন ভিডিও যোগ করুন'; $('#vSave').innerText='ভিডিও সংরক্ষণ'; $('#vCancel').style.display='none'; $('#vTitle').value=''; $('#vChapter').value=''; $('#vLink').value=''; $('#vMsg').innerText=''; }
+function drawVideos() {
+  if (!$('#vList')) return;
+  const q = ($('#vSearch').value||'').toLowerCase().trim();
+  const items = videos.filter(v => [v.title, v.link, DB.boards?.[v.board], (DB.subjects||[]).find(x=>x.id===v.subject)?.name, v.year, v.chapter].join(' ').toLowerCase().includes(q));
+  $('#vCount').innerText = '('+bn(videos.length)+')';
+  $('#vList').innerHTML = items.length ? items.map(v => `<div class="u"><h3>${esc(v.title || 'ভিডিও')} <span class="tag">${bn(v.year)}</span></h3><p>${esc(DB.boards?.[v.board]||v.board)} • ${esc((DB.subjects||[]).find(x=>x.id===v.subject)?.name||v.subject)} • ${esc((DB.types||[]).find(x=>x.id===v.type)?.name||v.type)} • অধ্যায় ${bn(v.chapter)}</p><p><a href="${esc(v.link)}" target="_blank" rel="noopener">ভিডিও লিংক খুলুন</a></p><div class="row"><button class="btn ghost" data-edit-video="${esc(v.id)}">✏️ সম্পাদনা</button><button class="btn red" data-delete-video="${esc(v.id)}">🗑 মুছুন</button></div></div>`).join('') : '<div class="empty">কোনো ভিডিও পাওয়া যায়নি।</div>';
+}
+$('#vSave').onclick = async () => {
+  const link=$('#vLink').value.trim(), chapter=Number($('#vChapter').value);
+  if (!videoId(link)) { $('#vMsg').innerText='সঠিক YouTube লিংক দিন।'; return; }
+  if (!Number.isInteger(chapter) || chapter<1) { $('#vMsg').innerText='সঠিক অধ্যায় নম্বর দিন।'; return; }
+  const data={year:Number($('#vYear').value),type:$('#vType').value,board:$('#vBoard').value,subject:$('#vSubject').value,chapter,link,title:$('#vTitle').value.trim()};
+  $('#vSave').disabled=true; const wasEditing=!!editingVideo;
+  try { if(editingVideo) await db.collection('videos').doc(editingVideo).update(data); else await db.collection('videos').add({...data,createdAt:firebase.firestore.FieldValue.serverTimestamp()}); resetVideoForm(); toast(wasEditing?'ভিডিও আপডেট হয়েছে।':'নতুন ভিডিও যোগ হয়েছে।'); }
+  catch(e){ $('#vMsg').innerText='সংরক্ষণ হয়নি: '+(e.code||e.message); }
+  $('#vSave').disabled=false;
+};
+$('#vCancel').onclick=resetVideoForm;
+$('#vDeleteAll').onclick=async()=>{
+ if(!videos.length){toast('মুছার মতো ভিডিও নেই।');return;}
+ if(!confirm('সতর্কতা: Firestore-এর videos Collection-এর সব '+videos.length+'টি ভিডিও স্থায়ীভাবে মুছে যাবে। নিশ্চিত?'))return;
+ const b=$('#vDeleteAll');b.disabled=true;
+ try{for(let i=0;i<videos.length;i+=450){const batch=db.batch();videos.slice(i,i+450).forEach(v=>batch.delete(db.collection('videos').doc(v.id)));await batch.commit();}resetVideoForm();toast('সব পুরোনো ভিডিও মুছে ফেলা হয়েছে।');}
+ catch(e){toast('সব মুছতে পারেনি: '+(e.code||e.message),true);}
+ b.disabled=false;
+};
+$('#vSearch').oninput=drawVideos;
+$('#vList').onclick=e=>{
+ const ed=e.target.closest('[data-edit-video]'), del=e.target.closest('[data-delete-video]');
+ if(ed){const v=videos.find(x=>x.id===ed.dataset.editVideo);if(!v)return;editingVideo=v.id;$('#vYear').value=String(v.year);$('#vType').value=v.type;$('#vBoard').value=v.board;$('#vSubject').value=v.subject;$('#vChapter').value=v.chapter;$('#vLink').value=v.link;$('#vTitle').value=v.title||'';$('#vHeading').innerText='ভিডিও সম্পাদনা';$('#vSave').innerText='পরিবর্তন সংরক্ষণ';$('#vCancel').style.display='';window.scrollTo({top:0,behavior:'smooth'});}
+ if(del && confirm('এই ভিডিওটি মুছে ফেলবেন?')) db.collection('videos').doc(del.dataset.deleteVideo).delete().then(()=>toast('ভিডিও মুছে ফেলা হয়েছে।')).catch(e=>toast('মুছতে পারেনি: '+(e.code||e.message),true));
+};
+
+// ট্যাব
+function showPanel(which) { ['U','C','V'].forEach(k=>{ $('#t'+k).classList.toggle('on',k===which); $('#p'+k).style.display=k===which?'':'none'; }); if(which==='V') drawVideos(); }
+$('#tU').onclick=()=>showPanel('U'); $('#tC').onclick=()=>showPanel('C'); $('#tV').onclick=()=>showPanel('V');
+setInterval(() => { if (users.length) drawUsers(); }, 60000);
+</script>
+</body>
+</html>

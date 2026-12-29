@@ -1,0 +1,59 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    function signedIn() { return request.auth != null; }
+    function owner(uid) { return signedIn() && request.auth.uid == uid; }
+
+    // শুধু অ্যাডমিন: Google দিয়ে লগইন করা এই ইমেইল (ইমেইল বদলালে এখানেও বদলান)
+    function isAdmin() {
+      return signedIn()
+        && request.auth.token.email == 'mdjakirhossainbd898@gmail.com'
+        && request.auth.token.email_verified == true;
+    }
+
+    // ছাত্রের প্রোফাইল
+    match /users/{uid} {
+      allow read: if isAdmin() || owner(uid);
+
+      // প্রথমবার লগইনে নিজের প্রোফাইল তৈরি (ব্লক/প্রিমিয়াম নিজে বসাতে পারবে না)
+      allow create: if owner(uid)
+        && request.resource.data.keys().hasOnly(['name', 'ident', 'type', 'phone', 'createdAt', 'lastSeen'])
+        && (!('phone' in request.resource.data) || request.resource.data.phone.matches('^01[0-9]{9}$'));
+
+      allow update: if isAdmin()
+        // ছাত্র নিজে শুধু নাম, ফোন নম্বর ও "শেষ দেখা" বদলাতে পারে
+        || (owner(uid)
+            && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['lastSeen', 'name', 'phone'])
+            && (!('phone' in request.resource.data) || request.resource.data.phone.matches('^01[0-9]{9}$')))
+        // কোড দিয়ে প্রিমিয়াম: একই লেনদেনে কোডটি "ব্যবহৃত" হলে তবেই
+        || (owner(uid)
+            && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['premiumUntil', 'lastCode'])
+            && request.resource.data.premiumUntil <= request.time + duration.value(3650, 'd')
+            && get(/databases/$(database)/documents/codes/$(request.resource.data.lastCode)).data.used == false
+            && getAfter(/databases/$(database)/documents/codes/$(request.resource.data.lastCode)).data.used == true
+            && getAfter(/databases/$(database)/documents/codes/$(request.resource.data.lastCode)).data.usedBy == request.auth.uid);
+
+      allow delete: if isAdmin();
+    }
+
+    // প্রিমিয়াম কোড (অ্যাডমিন বানায়, ছাত্র একবার ব্যবহার করে)
+    match /codes/{code} {
+      allow get: if signedIn();
+      allow list, create, delete: if isAdmin();
+      allow update: if isAdmin()
+        || (signedIn()
+            && resource.data.used == false
+            && request.resource.data.used == true
+            && request.resource.data.usedBy == request.auth.uid
+            && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['used', 'usedBy', 'usedAt']));
+    }
+
+    // ভিডিও: সবাই ভিডিও দেখতে পারবে, শুধু নির্ধারিত অ্যাডমিন যোগ/সম্পাদনা/মুছতে পারবে।
+    match /videos/{videoId} {
+      allow read: if true;
+      allow create, update, delete: if isAdmin();
+    }
+
+  }
+}
